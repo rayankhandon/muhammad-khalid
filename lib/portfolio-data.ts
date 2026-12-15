@@ -1,0 +1,97 @@
+import type { EliasProps } from '@/components/ui/elias-author-hero'
+
+export const HERO_DATA: EliasProps = {
+  brand: { name: 'MK', href: '#top' },
+  navLinks: {
+    left: [
+      { label: 'HOME', href: '#top', active: true },
+      { label: 'ABOUT ME', href: '#about' },
+    ],
+    right: [
+      { label: 'EXPERIENCE', href: '#experience' },
+      { label: 'ACHIEVEMENTS', href: '#achievements' },
+    ],
+  },
+  navCta: { label: 'CONTACT', href: '#contact' },
+  navStatus: { label: 'EFU LIFE', detail: '20+ YEARS' },
+  name: { first: 'MUHAMMAD', last: 'KHALID' },
+  intro: {
+    roles: ['INSURANCE', 'EXPERIENCE', 'TRUST'],
+    headline: ['Protecting lives.', 'Securing futures.', 'For over 20 years.'],
+    description:
+      'Over two decades of professional service at EFU Life Assurance Ltd., with a focus on life insurance and financial protection.',
+  },
+  portrait: {
+    src: '/images/muhammad-khalid.png',
+    alt: 'Muhammad Khalid — Life Insurance & Financial Protection Specialist',
+    width: 768,
+    height: 1024,
+  },
+  bookCard: {
+    href: '#solutions',
+    open: 'Open guide',
+    close: 'Close and show the next guide',
+    folio: '01',
+  },
+  books: [
+    {
+      label: 'Explore Insurance',
+      title: 'PROTECT WHAT MATTERS',
+      coverLines: ['PROTECT', 'WHAT', 'MATTERS'],
+      topics: ['Life', 'Protection', 'Family'],
+      art: 'sunrise',
+      colors: { cover: '#171412', type: '#171412', spine: '#ff4829' },
+      chapter: 'Guide 01 · Life Insurance',
+      chapterTitle: 'Protecting Your Loved Ones',
+      text: 'Life insurance can help provide financial protection for loved ones when they need it most.',
+    },
+    {
+      label: 'Explore Insurance',
+      title: 'A SECURE FUTURE TOGETHER',
+      coverLines: ['A SECURE', 'FUTURE', 'TOGETHER'],
+      topics: ['Family', 'Security'],
+      art: 'days',
+      colors: { cover: '#232b2b', type: '#171412', spine: '#ff4829' },
+      chapter: 'Guide 02 · Family Protection',
+      chapterTitle: 'Planning for Your Family',
+      text: "Consider your family's financial needs and explore protection options that suit your circumstances.",
+    },
+    {
+      label: 'Explore Insurance',
+      title: 'DREAM PLAN ACHIEVE',
+      coverLines: ['DREAM', 'PLAN', 'ACHIEVE'],
+      topics: ['Education', 'Future'],
+      art: 'path',
+      colors: { cover: '#24202b', type: '#171412', spine: '#ff4829' },
+      chapter: 'Guide 03 · Education Planning',
+      chapterTitle: 'Building Their Tomorrow',
+      text: "Long-term financial planning can help families prepare for their children's educational needs.",
+    },
+    {
+      label: 'Explore Insurance',
+      title: 'YOUR NEXT CHAPTER',
+      coverLines: ['YOUR', 'NEXT', 'CHAPTER'],
+      topics: ['Retirement', 'Planning'],
+      art: 'lamp',
+      colors: { cover: '#1e2720', type: '#171412', spine: '#ff4829' },
+      chapter: 'Guide 04 · Retirement Planning',
+      chapterTitle: 'Preparing for Retirement',
+      text: 'Explore financial planning considerations for a more prepared retirement.',
+    },
+  ],
+  letter: {
+    eyebrow: 'A MESSAGE TO YOU',
+    greeting: 'Dear valued visitor,',
+    stamp: 'WITH CARE',
+    postmark: 'TRUST',
+    seal: 'MK',
+    sealing: 'Sealed with care',
+    messages: [
+      'Financial protection begins with understanding what matters most to you and your family.',
+      'Planning today can help you prepare for the uncertainties of tomorrow.',
+      'With over 20 years of professional service, I understand the importance of long-term financial protection.',
+      'Every family has different needs. Understanding those needs is an important part of financial planning.',
+    ],
+    counter: 'Message',
+  },
+}
