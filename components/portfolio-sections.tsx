@@ -23,8 +23,62 @@ import {
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
-const EASE = [0.16, 1, 0.3, 1] as const
+const EASE = [0.22, 1, 0.36, 1] as const
 const WRAP = 'mx-auto w-[min(100%-32px,1440px)] sm:w-[min(100%-48px,1440px)] lg:w-[min(100%-80px,1440px)]'
+
+function useCanHover() {
+  const [canHover, setCanHover] = useState(false)
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)')
+    setCanHover(mq.matches)
+    const onChange = (e: MediaQueryListEvent) => setCanHover(e.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+  return canHover
+}
+
+function AnimatedStatValue({ value }: { value: string }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  const inView = useInView(ref, { once: true, amount: 0.4 })
+  const reduce = useReducedMotion()
+  const [display, setDisplay] = useState(value)
+
+  useEffect(() => {
+    if (!inView || reduce) {
+      setDisplay(value)
+      return
+    }
+    if (value === '1992') {
+      const controls = animate(1960, 1992, {
+        duration: 0.9,
+        ease: EASE,
+        onUpdate: (v) => setDisplay(String(Math.round(v))),
+      })
+      return () => controls.stop()
+    }
+    if (value === '14 MILLION+') {
+      const controls = animate(0, 14, {
+        duration: 0.9,
+        ease: EASE,
+        onUpdate: (v) => setDisplay(`${Math.round(v)} MILLION+`),
+      })
+      return () => controls.stop()
+    }
+    if (value === 'PKR 263 BILLION') {
+      const controls = animate(0, 263, {
+        duration: 1.0,
+        ease: EASE,
+        onUpdate: (v) => setDisplay(`PKR ${Math.round(v)} BILLION`),
+      })
+      return () => controls.stop()
+    }
+    setDisplay(value)
+  }, [inView, reduce, value])
+
+  return <span ref={ref}>{display}</span>
+}
 
 /* ------------------------------ Reusable Primitives ------------------------------ */
 
@@ -400,16 +454,35 @@ export function InsuranceCard({
 }) {
   const Icon = item.icon
   const reduce = useReducedMotion()
+  const canHover = useCanHover()
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 })
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (!canHover || reduce) return
+    const rect = e.currentTarget.getBoundingClientRect()
+    const x = (e.clientX - rect.left) / rect.width - 0.5
+    const y = (e.clientY - rect.top) / rect.height - 0.5
+    setTilt({ rx: -y * 3, ry: x * 3 })
+  }
+
+  const handleMouseLeave = () => {
+    if (tilt.rx !== 0 || tilt.ry !== 0) setTilt({ rx: 0, ry: 0 })
+  }
 
   return (
     <m.button
       type='button'
       onClick={() => onSelect(item)}
-      initial={reduce ? false : { opacity: 0, y: 18 }}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      initial={reduce ? false : { opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
+      whileTap={reduce ? undefined : { scale: 0.985 }}
+      animate={canHover && !reduce ? { rotateX: tilt.rx, rotateY: tilt.ry } : undefined}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.55, delay: index * 0.08, ease: EASE }}
-      className='group flex h-full cursor-pointer flex-col justify-between rounded-[12px] border border-[#D6E7E8] bg-[#FFFFFF] p-3.5 text-left shadow-[0_6px_24px_-12px_rgba(23,20,18,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-[#007D89] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007D89] sm:p-5 lg:rounded-[14px] lg:p-6'
+      transition={{ duration: 0.5, delay: index * 0.07, ease: EASE }}
+      style={canHover && !reduce ? { transformPerspective: 900 } : undefined}
+      className='group flex h-full cursor-pointer flex-col justify-between rounded-[12px] border border-[#D6E7E8] bg-[#FFFFFF] p-3.5 text-left shadow-[0_6px_24px_-12px_rgba(23,20,18,0.08)] transition-colors duration-300 hover:-translate-y-1 hover:border-[#007D89] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007D89] sm:p-5 lg:rounded-[14px] lg:p-6'
     >
       <div>
         <div className='mb-6 flex h-11 w-11 items-center justify-center rounded-xl bg-[#E5F4F4] text-[#007D89]'>
@@ -1052,7 +1125,13 @@ export function AboutEfuLifeSection() {
               A Legacy of Protection.
               <span className='mt-1 block text-[#007D89]'>Building Financial Security Since 1992.</span>
             </h2>
-            <div className='mt-5 h-[2px] w-14 bg-[#007D89]' />
+            <m.div
+              initial={reduceMotion ? undefined : { scaleX: 0 }}
+              whileInView={reduceMotion ? undefined : { scaleX: 1 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.7, ease: EASE }}
+              className='mt-5 h-[2px] w-14 origin-left bg-[#007D89]'
+            />
             <p className='mt-6 text-[16px] leading-[1.7] text-[#142D30]'>
               EFU Life Assurance Ltd. began operations in 1992 as Pakistan&apos;s first private-sector life insurance
               company. Today, its business includes life insurance, health insurance and family takaful, with financial
@@ -1076,7 +1155,13 @@ export function AboutEfuLifeSection() {
           </div>
 
           <div className='lg:col-span-5'>
-            <div className='overflow-hidden rounded-2xl border border-[#D6E7E8] bg-[#FFFFFF] p-2 shadow-sm'>
+            <m.div
+              initial={reduceMotion ? undefined : { opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
+              whileInView={reduceMotion ? undefined : { opacity: 1, clipPath: 'inset(0 0 0% 0)' }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.85, ease: EASE }}
+              className='overflow-hidden rounded-2xl border border-[#D6E7E8] bg-[#FFFFFF] p-2 shadow-sm'
+            >
               <div className='relative aspect-[4/3] overflow-hidden rounded-xl bg-[#F7FAFA]'>
                 <img
                   src='/images/portfolio/corporate-office.png'
@@ -1088,7 +1173,7 @@ export function AboutEfuLifeSection() {
               <p className='px-2 pt-2.5 pb-1 font-[family-name:var(--font-ibm-plex-mono)] text-[10px] tracking-[0.12em] uppercase text-[#647477]'>
                 Illustrative corporate architecture imagery
               </p>
-            </div>
+            </m.div>
           </div>
         </div>
 
@@ -1118,14 +1203,14 @@ export function AboutEfuLifeSection() {
                   whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.5, delay: idx * 0.06, ease: EASE }}
-                  className='flex flex-col justify-between rounded-2xl border border-[#D6E7E8] bg-[#FFFFFF] p-4 sm:p-6'
+                  className='flex flex-col justify-between rounded-2xl border border-[#D6E7E8] bg-[#FFFFFF] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#007D89] sm:p-6'
                 >
                   <div className='mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#F0F8F8] text-[#007D89]'>
                     <Icon className='h-5 w-5' />
                   </div>
                   <div>
                     <p className='font-[family-name:var(--font-inter)] text-[22px] leading-tight font-black tracking-tight text-[#007D89] sm:text-[26px]'>
-                      {stat.value}
+                      <AnimatedStatValue value={stat.value} />
                     </p>
                     <p className='mt-1.5 text-[13px] leading-snug font-medium text-[#003F46] sm:text-[14px]'>
                       {stat.label}
