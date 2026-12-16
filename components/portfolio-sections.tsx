@@ -5,9 +5,19 @@ import { animate, AnimatePresence, domAnimation, LazyMotion, m, useInView, useMo
 import {
   ArrowRight,
   ArrowUpRight,
+  Award,
+  BriefcaseBusiness,
+  Building2,
+  Calendar,
+  ChartNoAxesCombined,
   Coins,
+  ExternalLink,
   GraduationCap,
+  HeartPulse,
+  Landmark,
   ShieldCheck,
+  TrendingUp,
+  Users,
   UsersRound,
   X,
 } from 'lucide-react'
@@ -20,9 +30,9 @@ const WRAP = 'mx-auto w-[min(100%-32px,1440px)] sm:w-[min(100%-48px,1440px)] lg:
 
 export function SectionLabel({ number, label }: { number: string; label: string }) {
   return (
-    <div className='mb-4 flex items-center gap-3 font-[family-name:var(--font-ibm-plex-mono)] text-[11px] font-normal tracking-[0.2em] uppercase text-[#77716E] sm:text-[12px]'>
-      <span className='text-[#FF4829]'>{number}</span>
-      <span aria-hidden className='h-px w-7 bg-[#E3DED5]' />
+    <div className='mb-4 flex items-center gap-3 font-[family-name:var(--font-ibm-plex-mono)] text-[11px] font-normal tracking-[0.2em] uppercase text-[#647477] sm:text-[12px]'>
+      <span className='text-[#007D89]'>{number}</span>
+      <span aria-hidden className='h-px w-7 bg-[#D6E7E8]' />
       <span>{label}</span>
     </div>
   )
@@ -47,7 +57,7 @@ export function SectionHeading({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.65, ease: EASE }}
-        className='font-[family-name:var(--font-playfair)] text-[32px] leading-[1.08] font-bold tracking-[-0.02em] text-[#171412] sm:text-[42px] lg:text-[54px]'
+        className='font-[family-name:var(--font-playfair)] text-[32px] leading-[1.08] font-bold tracking-[-0.02em] text-[#142D30] sm:text-[42px] lg:text-[54px]'
       >
         {children}
       </m.h2>
@@ -57,7 +67,7 @@ export function SectionHeading({
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.65, delay: 0.15, ease: EASE }}
-          className='mt-5 h-[2px] w-14 origin-left bg-[#FF4829]'
+          className='mt-5 h-[2px] w-14 origin-left bg-[#007D89]'
         />
       )}
     </div>
@@ -91,10 +101,10 @@ function AnimatedYearsCounter() {
 
   return (
     <div ref={ref} className='mt-8 flex items-baseline gap-4'>
-      <span className='font-[family-name:var(--font-inter)] text-[56px] leading-none font-black tracking-[-0.04em] text-[#171412] sm:text-[68px]'>
+      <span className='font-[family-name:var(--font-inter)] text-[56px] leading-none font-black tracking-[-0.04em] text-[#142D30] sm:text-[68px]'>
         {display}
       </span>
-      <span className='font-[family-name:var(--font-ibm-plex-mono)] text-[11px] tracking-[0.2em] uppercase text-[#77716E]'>
+      <span className='font-[family-name:var(--font-ibm-plex-mono)] text-[11px] tracking-[0.2em] uppercase text-[#647477]'>
         YEARS OF SERVICE
       </span>
     </div>
@@ -108,7 +118,7 @@ export function AboutSection() {
     <section
       id='about'
       aria-labelledby='about-heading'
-      className='border-t border-[#E3DED5] bg-[#F6F4F0] py-12 font-[family-name:var(--font-figtree)] lg:py-16'
+      className='border-t border-[#D6E7E8] bg-[#FFFFFF] py-12 font-[family-name:var(--font-figtree)] lg:py-16'
     >
       <div className={WRAP}>
         <SectionLabel number='01' label='ABOUT ME' />
@@ -122,15 +132,15 @@ export function AboutSection() {
               transition={{ duration: 0.65, ease: EASE }}
               className='font-[family-name:var(--font-playfair)] text-[34px] leading-[1.06] font-bold tracking-[-0.02em] sm:text-[44px] lg:text-[54px]'
             >
-              <span className='block text-[#171412]'>Two Decades.</span>
-              <span className='block text-[#FF4829]'>One Commitment.</span>
+              <span className='block text-[#142D30]'>Two Decades.</span>
+              <span className='block text-[#007D89]'>One Commitment.</span>
             </m.h2>
             <m.div
               initial={reduce ? false : { scaleX: 0 }}
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.65, delay: 0.15, ease: EASE }}
-              className='mt-5 h-[2px] w-14 origin-left bg-[#FF4829]'
+              className='mt-5 h-[2px] w-14 origin-left bg-[#007D89]'
             />
             <AnimatedYearsCounter />
           </div>
@@ -140,19 +150,19 @@ export function AboutSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.65, delay: 0.1, ease: EASE }}
-            className='rounded-2xl border border-[#E3DED5] bg-[#FBF9F5] p-6 shadow-[0_8px_28px_-14px_rgba(23,20,18,0.08)] sm:p-8 lg:col-span-7 lg:p-10'
+            className='rounded-2xl border border-[#D6E7E8] bg-[#FFFFFF] p-6 shadow-[0_8px_28px_-14px_rgba(23,20,18,0.08)] sm:p-8 lg:col-span-7 lg:p-10'
           >
             <span
               aria-hidden
-              className='block font-[family-name:var(--font-playfair)] text-[48px] leading-none font-bold text-[#FF4829]'
+              className='block font-[family-name:var(--font-playfair)] text-[48px] leading-none font-bold text-[#007D89]'
             >
               &ldquo;
             </span>
-            <h3 className='mt-2 font-[family-name:var(--font-playfair)] text-[22px] leading-[1.25] font-bold text-[#171412] sm:text-[26px]'>
+            <h3 className='mt-2 font-[family-name:var(--font-playfair)] text-[22px] leading-[1.25] font-bold text-[#142D30] sm:text-[26px]'>
               Protecting lives today. Preparing for tomorrow.
             </h3>
-            <div className='mt-4 space-y-4 text-[16px] leading-[1.7] text-[#77716E] lg:text-[17px]'>
-              <p className='font-medium text-[#171412]'>
+            <div className='mt-4 space-y-4 text-[16px] leading-[1.7] text-[#647477] lg:text-[17px]'>
+              <p className='font-medium text-[#142D30]'>
                 Muhammad Khalid has dedicated more than 20 years of professional service to the life insurance industry
                 at EFU Life Assurance Ltd.
               </p>
@@ -161,12 +171,12 @@ export function AboutSection() {
                 life insurance and long-term financial protection with clarity and care.
               </p>
             </div>
-            <div className='mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#E3DED5] pt-4 text-[13px]'>
-              <span className='font-semibold text-[#171412]'>Muhammad Khalid</span>
-              <span aria-hidden className='text-[#FF4829]'>
+            <div className='mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#D6E7E8] pt-4 text-[13px]'>
+              <span className='font-semibold text-[#142D30]'>Muhammad Khalid</span>
+              <span aria-hidden className='text-[#007D89]'>
                 ·
               </span>
-              <span className='font-[family-name:var(--font-ibm-plex-mono)] text-[11px] tracking-[0.12em] uppercase text-[#77716E]'>
+              <span className='font-[family-name:var(--font-ibm-plex-mono)] text-[11px] tracking-[0.12em] uppercase text-[#647477]'>
                 EFU Life Assurance Ltd.
               </span>
             </div>
@@ -201,7 +211,7 @@ export function ExperienceSection() {
     <section
       id='experience'
       aria-labelledby='experience-heading'
-      className='border-t border-[#E3DED5] bg-[#F1EEE7] py-12 font-[family-name:var(--font-figtree)] lg:py-16'
+      className='border-t border-[#D6E7E8] bg-[#F1EEE7] py-12 font-[family-name:var(--font-figtree)] lg:py-16'
     >
       <div className={WRAP}>
         <SectionLabel number='02' label='PROFESSIONAL EXPERIENCE' />
@@ -216,16 +226,16 @@ export function ExperienceSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6, ease: EASE }}
-            className='flex flex-col justify-between rounded-2xl bg-[#171412] p-7 text-[#F6F4F0] transition-transform duration-300 hover:-translate-y-1 sm:p-9 lg:col-span-5'
+            className='flex flex-col justify-between rounded-2xl bg-[#142D30] p-7 text-[#FFFFFF] transition-transform duration-300 hover:-translate-y-1 sm:p-9 lg:col-span-5'
           >
             <div>
-              <p className='font-[family-name:var(--font-ibm-plex-mono)] text-[11px] tracking-[0.2em] uppercase text-[#FF4829]'>
+              <p className='font-[family-name:var(--font-ibm-plex-mono)] text-[11px] tracking-[0.2em] uppercase text-[#007D89]'>
                 PROFESSIONAL SERVICE
               </p>
-              <p className='mt-5 font-[family-name:var(--font-inter)] text-[44px] leading-none font-black tracking-[-0.03em] text-[#F6F4F0] sm:text-[52px]'>
+              <p className='mt-5 font-[family-name:var(--font-inter)] text-[44px] leading-none font-black tracking-[-0.03em] text-[#FFFFFF] sm:text-[52px]'>
                 20+ YEARS
               </p>
-              <p className='mt-4 font-[family-name:var(--font-playfair)] text-[22px] font-bold text-[#F6F4F0]'>
+              <p className='mt-4 font-[family-name:var(--font-playfair)] text-[22px] font-bold text-[#FFFFFF]'>
                 EFU Life Assurance Ltd.
               </p>
             </div>
@@ -236,9 +246,9 @@ export function ExperienceSection() {
                 whileInView={{ scaleX: 1 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.65, delay: 0.15, ease: EASE }}
-                className='mb-4 h-[2px] w-14 origin-left bg-[#FF4829]'
+                className='mb-4 h-[2px] w-14 origin-left bg-[#007D89]'
               />
-              <p className='font-[family-name:var(--font-ibm-plex-mono)] text-[12px] tracking-[0.14em] uppercase text-[#F6F4F0]/75'>
+              <p className='font-[family-name:var(--font-ibm-plex-mono)] text-[12px] tracking-[0.14em] uppercase text-[#FFFFFF]/75'>
                 Experience. Dedication. Commitment.
               </p>
             </div>
@@ -250,9 +260,9 @@ export function ExperienceSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6, delay: 0.08, ease: EASE }}
-            className='rounded-2xl border border-[#E3DED5] bg-[#FBF9F5] p-7 shadow-[0_8px_28px_-14px_rgba(23,20,18,0.08)] sm:p-9 lg:col-span-7'
+            className='rounded-2xl border border-[#D6E7E8] bg-[#FFFFFF] p-7 shadow-[0_8px_28px_-14px_rgba(23,20,18,0.08)] sm:p-9 lg:col-span-7'
           >
-            <p className='mb-6 font-[family-name:var(--font-ibm-plex-mono)] text-[11px] tracking-[0.2em] uppercase text-[#77716E]'>
+            <p className='mb-6 font-[family-name:var(--font-ibm-plex-mono)] text-[11px] tracking-[0.2em] uppercase text-[#647477]'>
               PROFESSIONAL FOCUS AREAS
             </p>
 
@@ -263,7 +273,7 @@ export function ExperienceSection() {
                 whileInView={{ scaleY: 1 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.75, ease: EASE }}
-                className='absolute top-2 bottom-2 left-[5px] w-px origin-top bg-[#FF4829]/50'
+                className='absolute top-2 bottom-2 left-[5px] w-px origin-top bg-[#007D89]/50'
               />
 
               <div className='space-y-6'>
@@ -278,12 +288,12 @@ export function ExperienceSection() {
                   >
                     <span
                       aria-hidden
-                      className='absolute top-1.5 -left-7 flex h-[11px] w-[11px] items-center justify-center rounded-full border-2 border-[#FF4829] bg-[#FBF9F5]'
+                      className='absolute top-1.5 -left-7 flex h-[11px] w-[11px] items-center justify-center rounded-full border-2 border-[#007D89] bg-[#FFFFFF]'
                     />
-                    <h3 className='font-[family-name:var(--font-playfair)] text-[20px] font-bold text-[#171412] sm:text-[22px]'>
+                    <h3 className='font-[family-name:var(--font-playfair)] text-[20px] font-bold text-[#142D30] sm:text-[22px]'>
                       {area.title}
                     </h3>
-                    <p className='mt-1.5 text-[15px] leading-[1.6] text-[#77716E] sm:text-[16px]'>
+                    <p className='mt-1.5 text-[15px] leading-[1.6] text-[#647477] sm:text-[16px]'>
                       {area.description}
                     </p>
                   </m.div>
@@ -341,6 +351,42 @@ const INSURANCE_SOLUTIONS: InsuranceSolution[] = [
     educationalNote:
       'Long-term retirement planning focuses on building financial readiness so you can maintain independence and comfort in your later years.',
   },
+  {
+    id: 'health-insurance',
+    icon: HeartPulse,
+    title: 'Health Insurance',
+    description:
+      'Coverage options that can help address eligible healthcare expenses, subject to policy terms and conditions.',
+    educationalNote:
+      'Health insurance can help address eligible healthcare expenses, subject to policy terms. Visit the official EFU Life website or request a consultation for current product details.',
+  },
+  {
+    id: 'family-takaful',
+    icon: Landmark,
+    title: 'Family Takaful',
+    description:
+      'Shariah-compliant protection options designed around mutual cooperation and ethical financial principles.',
+    educationalNote:
+      'Family Takaful provides Shariah-compliant protection options. Visit the official EFU Life website or request a consultation for current product details.',
+  },
+  {
+    id: 'savings-investment-planning',
+    icon: ChartNoAxesCombined,
+    title: 'Savings & Investment Planning',
+    description:
+      'Explore long-term savings and investment-linked options to help achieve future financial goals.',
+    educationalNote:
+      'Savings and investment-linked planning helps individuals prepare for long-term milestones. Visit the official EFU Life website or request a consultation for current product details.',
+  },
+  {
+    id: 'business-protection',
+    icon: BriefcaseBusiness,
+    title: 'Business Protection',
+    description:
+      'Explore financial protection considerations for business owners, employees and business continuity.',
+    educationalNote:
+      'Business protection planning supports continuity for owners, key personnel, and employees. Visit the official EFU Life website or request a consultation for current product details.',
+  },
 ]
 
 export function InsuranceCard({
@@ -363,22 +409,22 @@ export function InsuranceCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.55, delay: index * 0.08, ease: EASE }}
-      className='group flex h-full cursor-pointer flex-col justify-between rounded-[12px] border border-[#E3DED5] bg-[#FBF9F5] p-3.5 text-left shadow-[0_6px_24px_-12px_rgba(23,20,18,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-[#FF4829] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4829] sm:p-5 lg:rounded-[14px] lg:p-6'
+      className='group flex h-full cursor-pointer flex-col justify-between rounded-[12px] border border-[#D6E7E8] bg-[#FFFFFF] p-3.5 text-left shadow-[0_6px_24px_-12px_rgba(23,20,18,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-[#007D89] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007D89] sm:p-5 lg:rounded-[14px] lg:p-6'
     >
       <div>
-        <div className='mb-6 flex h-11 w-11 items-center justify-center rounded-xl bg-[#FCE9DB] text-[#FF4829]'>
+        <div className='mb-6 flex h-11 w-11 items-center justify-center rounded-xl bg-[#E5F4F4] text-[#007D89]'>
           <Icon className='h-5 w-5' strokeWidth={1.8} />
         </div>
-        <h3 className='font-[family-name:var(--font-playfair)] text-[22px] font-bold text-[#171412]'>
+        <h3 className='font-[family-name:var(--font-playfair)] text-[22px] font-bold text-[#142D30]'>
           {item.title}
         </h3>
-        <p className='mt-3 text-[15px] leading-[1.6] text-[#77716E]'>{item.description}</p>
+        <p className='mt-3 text-[15px] leading-[1.6] text-[#647477]'>{item.description}</p>
       </div>
 
       <div className='mt-8 flex items-center justify-end'>
         <span
           aria-hidden
-          className='flex h-9 w-9 items-center justify-center rounded-full border border-[#FF4829] text-[#FF4829] transition-all duration-300 group-hover:bg-[#FF4829] group-hover:text-[#FBF9F5]'
+          className='flex h-9 w-9 items-center justify-center rounded-full border border-[#007D89] text-[#007D89] transition-all duration-300 group-hover:bg-[#007D89] group-hover:text-[#FFFFFF]'
         >
           <ArrowUpRight className='h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5' />
         </span>
@@ -403,19 +449,19 @@ export function SolutionsSection() {
     <section
       id='solutions'
       aria-labelledby='solutions-heading'
-      className='border-t border-[#E3DED5] bg-[#F6F4F0] py-12 font-[family-name:var(--font-figtree)] lg:py-16'
+      className='border-t border-[#D6E7E8] bg-[#FFFFFF] py-12 font-[family-name:var(--font-figtree)] lg:py-16'
     >
       <div className={WRAP}>
         <SectionLabel number='03' label='INSURANCE SOLUTIONS' />
         <div className='mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end'>
           <SectionHeading id='solutions-heading'>Protecting What Matters.</SectionHeading>
-          <p className='max-w-md text-[16px] leading-[1.6] text-[#77716E]'>
+          <p className='max-w-md text-[16px] leading-[1.6] text-[#647477]'>
             Explore essential perspectives on life insurance and financial planning, with a focus on protecting what
             matters most.
           </p>
         </div>
 
-        <div className='grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4 lg:gap-5'>
+        <div className='grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4 lg:gap-5'>
           {INSURANCE_SOLUTIONS.map((item, idx) => (
             <InsuranceCard key={item.id} item={item} index={idx} onSelect={setSelected} />
           ))}
@@ -433,7 +479,7 @@ export function SolutionsSection() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
             onClick={() => setSelected(null)}
-            className='fixed inset-0 z-50 flex items-center justify-center bg-[#171412]/60 p-4'
+            className='fixed inset-0 z-50 flex items-center justify-center bg-[#142D30]/60 p-4'
           >
             <m.div
               initial={{ opacity: 0, y: 14, scale: 0.98 }}
@@ -441,27 +487,27 @@ export function SolutionsSection() {
               exit={{ opacity: 0, y: 10, scale: 0.98 }}
               transition={{ duration: 0.3, ease: EASE }}
               onClick={(e) => e.stopPropagation()}
-              className='relative w-full max-w-lg rounded-2xl border border-[#E3DED5] bg-[#FBF9F5] p-7 shadow-xl sm:p-8'
+              className='relative w-full max-w-lg rounded-2xl border border-[#D6E7E8] bg-[#FFFFFF] p-7 shadow-xl sm:p-8'
             >
               <button
                 type='button'
                 onClick={() => setSelected(null)}
                 aria-label='Close educational overview'
-                className='absolute top-5 right-5 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#E3DED5] text-[#171412] transition-colors hover:border-[#FF4829] hover:text-[#FF4829]'
+                className='absolute top-5 right-5 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#D6E7E8] text-[#142D30] transition-colors hover:border-[#007D89] hover:text-[#007D89]'
               >
                 <X className='h-4 w-4' />
               </button>
-              <p className='font-[family-name:var(--font-ibm-plex-mono)] text-[11px] tracking-[0.18em] uppercase text-[#FF4829]'>
+              <p className='font-[family-name:var(--font-ibm-plex-mono)] text-[11px] tracking-[0.18em] uppercase text-[#007D89]'>
                 Educational Overview
               </p>
               <h3
                 id='solution-modal-title'
-                className='mt-2 font-[family-name:var(--font-playfair)] text-2xl font-bold text-[#171412] sm:text-3xl'
+                className='mt-2 font-[family-name:var(--font-playfair)] text-2xl font-bold text-[#142D30] sm:text-3xl'
               >
                 {selected.title}
               </h3>
-              <p className='mt-4 text-[16px] leading-[1.7] text-[#77716E]'>{selected.educationalNote}</p>
-              <div className='mt-6 border-t border-[#E3DED5] pt-4 text-xs text-[#77716E]'>
+              <p className='mt-4 text-[16px] leading-[1.7] text-[#647477]'>{selected.educationalNote}</p>
+              <div className='mt-6 border-t border-[#D6E7E8] pt-4 text-xs text-[#647477]'>
                 General educational information only. Official EFU Life Assurance Ltd. policy terms are provided during
                 personal consultation.
               </div>
@@ -512,7 +558,7 @@ export function AchievementCard({ item, index }: { item: AchievementItem; index:
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.6, delay: index * 0.1, ease: EASE }}
-      className='group relative overflow-hidden rounded-[11px] border border-[#E3DED5] bg-[#FBF9F5] shadow-[0_4px_16px_-8px_rgba(23,20,18,0.08)] sm:aspect-[16/10] sm:bg-[#EFE9DF] sm:shadow-none lg:rounded-[14px]'
+      className='group relative overflow-hidden rounded-[11px] border border-[#D6E7E8] bg-[#FFFFFF] shadow-[0_4px_16px_-8px_rgba(23,20,18,0.08)] sm:aspect-[16/10] sm:bg-[#EFE9DF] sm:shadow-none lg:rounded-[14px]'
     >
       {/* Mobile compact 1:1 image + title below */}
       <a href='#achievements' className='flex h-full min-h-11 flex-col justify-between sm:hidden'>
@@ -525,12 +571,12 @@ export function AchievementCard({ item, index }: { item: AchievementItem; index:
           />
         </div>
         <div className='flex flex-col items-start gap-2 p-2.5'>
-          <h3 className='font-[family-name:var(--font-playfair)] text-[13px] leading-tight font-bold text-[#171412]'>
+          <h3 className='font-[family-name:var(--font-playfair)] text-[13px] leading-tight font-bold text-[#142D30]'>
             {item.mobileTitle}
           </h3>
           <span
             aria-hidden
-            className='flex h-6 w-6 items-center justify-center rounded-full bg-[#FF4829] text-[#FBF9F5]'
+            className='flex h-6 w-6 items-center justify-center rounded-full bg-[#007D89] text-[#FFFFFF]'
           >
             <ArrowUpRight className='h-3.5 w-3.5' />
           </span>
@@ -547,15 +593,15 @@ export function AchievementCard({ item, index }: { item: AchievementItem; index:
         />
         <div
           aria-hidden
-          className='absolute inset-0 bg-gradient-to-t from-[#171412]/80 via-[#171412]/20 to-transparent'
+          className='absolute inset-0 bg-gradient-to-t from-[#142D30]/80 via-[#142D30]/20 to-transparent'
         />
         <div className='absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 p-5'>
-          <h3 className='font-[family-name:var(--font-playfair)] text-lg font-bold text-[#FBF9F5] sm:text-xl'>
+          <h3 className='font-[family-name:var(--font-playfair)] text-lg font-bold text-[#FFFFFF] sm:text-xl'>
             {item.title}
           </h3>
           <span
             aria-hidden
-            className='flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FF4829] text-[#FBF9F5] transition-transform duration-300 group-hover:scale-105'
+            className='flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#007D89] text-[#FFFFFF] transition-transform duration-300 group-hover:scale-105'
           >
             <ArrowUpRight className='h-4 w-4' />
           </span>
@@ -570,17 +616,17 @@ export function AchievementsSection() {
     <section
       id='achievements'
       aria-labelledby='achievements-heading'
-      className='border-t border-[#E3DED5] bg-[#F1EEE7] py-10 font-[family-name:var(--font-figtree)] lg:py-16'
+      className='border-t border-[#D6E7E8] bg-[#F1EEE7] py-10 font-[family-name:var(--font-figtree)] lg:py-16'
     >
       <div className={WRAP}>
         <SectionLabel number='04' label='ACHIEVEMENTS' />
         <div className='grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-10'>
           <div className='lg:col-span-4'>
             <SectionHeading id='achievements-heading'>Milestones That Matter.</SectionHeading>
-            <p className='mt-3 text-[15px] leading-[1.6] text-[#77716E] sm:mt-4 sm:text-[16px]'>
+            <p className='mt-3 text-[15px] leading-[1.6] text-[#647477] sm:mt-4 sm:text-[16px]'>
               Professional development and career milestones across two decades of dedicated service.
             </p>
-            <p className='mt-3 hidden font-[family-name:var(--font-ibm-plex-mono)] text-[11px] tracking-[0.12em] uppercase text-[#77716E] sm:block'>
+            <p className='mt-3 hidden font-[family-name:var(--font-ibm-plex-mono)] text-[11px] tracking-[0.12em] uppercase text-[#647477] sm:block'>
               Illustrative category imagery — verified records published upon confirmation.
             </p>
           </div>
@@ -591,7 +637,7 @@ export function AchievementsSection() {
                 <AchievementCard key={item.title} item={item} index={idx} />
               ))}
             </div>
-            <p className='mt-3 font-[family-name:var(--font-ibm-plex-mono)] text-[10.5px] tracking-[0.12em] uppercase text-[#77716E] sm:hidden'>
+            <p className='mt-3 font-[family-name:var(--font-ibm-plex-mono)] text-[10.5px] tracking-[0.12em] uppercase text-[#647477] sm:hidden'>
               Illustrative category imagery.
             </p>
           </div>
@@ -652,7 +698,7 @@ export function GalleryCard({
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.6, delay: index * 0.08, ease: EASE }}
       aria-label={`View ${item.title} photograph`}
-      className='group relative aspect-video w-full cursor-pointer overflow-hidden rounded-[12px] border border-[#E3DED5] bg-[#EFE9DF] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4829]'
+      className='group relative aspect-video w-full cursor-pointer overflow-hidden rounded-[12px] border border-[#D6E7E8] bg-[#EFE9DF] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007D89]'
     >
       <img
         src={item.src}
@@ -680,19 +726,19 @@ export function GallerySection() {
     <section
       id='gallery'
       aria-labelledby='gallery-heading'
-      className='border-t border-[#E3DED5] bg-[#F6F4F0] py-12 font-[family-name:var(--font-figtree)] lg:py-16'
+      className='border-t border-[#D6E7E8] bg-[#FFFFFF] py-12 font-[family-name:var(--font-figtree)] lg:py-16'
     >
       <div className={WRAP}>
         <SectionLabel number='05' label='PROFESSIONAL GALLERY' />
         <div className='mb-10 flex flex-col justify-between gap-4 lg:flex-row lg:items-end'>
           <SectionHeading id='gallery-heading'>Moments in Service.</SectionHeading>
-          <p className='max-w-md text-[15px] leading-[1.6] text-[#77716E]'>
+          <p className='max-w-md text-[15px] leading-[1.6] text-[#647477]'>
             Illustrative professional themes reflecting financial planning, corporate environments, and family
             security.
           </p>
         </div>
 
-        <div className='grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4 lg:gap-5'>
+        <div className='grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4 lg:gap-5'>
           {GALLERY_ITEMS.map((item, idx) => (
             <GalleryCard key={item.title} item={item} index={idx} onOpen={setActiveImage} />
           ))}
@@ -709,7 +755,7 @@ export function GallerySection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setActiveImage(null)}
-            className='fixed inset-0 z-50 flex items-center justify-center bg-[#171412]/80 p-4'
+            className='fixed inset-0 z-50 flex items-center justify-center bg-[#142D30]/80 p-4'
           >
             <m.div
               initial={{ opacity: 0, scale: 0.96 }}
@@ -717,20 +763,20 @@ export function GallerySection() {
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.25, ease: EASE }}
               onClick={(e) => e.stopPropagation()}
-              className='relative w-full max-w-4xl overflow-hidden rounded-2xl border border-[#E3DED5]/20 bg-[#171412]'
+              className='relative w-full max-w-4xl overflow-hidden rounded-2xl border border-[#D6E7E8]/20 bg-[#142D30]'
             >
               <button
                 type='button'
                 onClick={() => setActiveImage(null)}
                 aria-label='Close image lightbox'
-                className='absolute top-4 right-4 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#171412]/70 text-[#FBF9F5] transition-colors hover:bg-[#FF4829]'
+                className='absolute top-4 right-4 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#142D30]/70 text-[#FFFFFF] transition-colors hover:bg-[#007D89]'
               >
                 <X className='h-4 w-4' />
               </button>
               <img src={activeImage.src} alt={activeImage.alt} className='aspect-video w-full object-cover' />
-              <div className='flex items-center justify-between px-6 py-4 text-sm text-[#FBF9F5]'>
+              <div className='flex items-center justify-between px-6 py-4 text-sm text-[#FFFFFF]'>
                 <span className='font-medium'>{activeImage.title}</span>
-                <span className='font-[family-name:var(--font-ibm-plex-mono)] text-xs text-[#77716E]'>
+                <span className='font-[family-name:var(--font-ibm-plex-mono)] text-xs text-[#647477]'>
                   Illustrative theme
                 </span>
               </div>
@@ -771,13 +817,13 @@ export function ConsultationForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className='space-y-5 rounded-[16px] border border-[#E3DED5] bg-[#FBF9F5] p-6 shadow-[0_10px_30px_-15px_rgba(23,20,18,0.08)] sm:p-8'
+      className='space-y-5 rounded-[16px] border border-[#D6E7E8] bg-[#FFFFFF] p-6 shadow-[0_10px_30px_-15px_rgba(23,20,18,0.08)] sm:p-8'
     >
       <div className='grid gap-5 sm:grid-cols-2'>
         <div>
           <label
             htmlFor='fullName'
-            className='mb-2 block font-[family-name:var(--font-ibm-plex-mono)] text-[11px] tracking-[0.16em] uppercase text-[#171412]'
+            className='mb-2 block font-[family-name:var(--font-ibm-plex-mono)] text-[11px] tracking-[0.16em] uppercase text-[#142D30]'
           >
             Full Name
           </label>
@@ -789,14 +835,14 @@ export function ConsultationForm() {
             value={formState.fullName}
             onChange={(e) => setFormState({ ...formState, fullName: e.target.value })}
             placeholder='Your full name'
-            className='min-h-12 w-full rounded-xl border border-[#E3DED5] bg-[#F6F4F0] px-4 py-3 text-[16px] text-[#171412] placeholder:text-[#77716E]/70 transition-colors focus:border-[#FF4829] focus:outline-none'
+            className='min-h-12 w-full rounded-xl border border-[#D6E7E8] bg-[#FFFFFF] px-4 py-3 text-[16px] text-[#142D30] placeholder:text-[#647477]/70 transition-colors focus:border-[#007D89] focus:outline-none'
           />
         </div>
 
         <div>
           <label
             htmlFor='phone'
-            className='mb-2 block font-[family-name:var(--font-ibm-plex-mono)] text-[11px] tracking-[0.16em] uppercase text-[#171412]'
+            className='mb-2 block font-[family-name:var(--font-ibm-plex-mono)] text-[11px] tracking-[0.16em] uppercase text-[#142D30]'
           >
             Phone Number
           </label>
@@ -808,7 +854,7 @@ export function ConsultationForm() {
             value={formState.phone}
             onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
             placeholder='Your phone number'
-            className='min-h-12 w-full rounded-xl border border-[#E3DED5] bg-[#F6F4F0] px-4 py-3 text-[16px] text-[#171412] placeholder:text-[#77716E]/70 transition-colors focus:border-[#FF4829] focus:outline-none'
+            className='min-h-12 w-full rounded-xl border border-[#D6E7E8] bg-[#FFFFFF] px-4 py-3 text-[16px] text-[#142D30] placeholder:text-[#647477]/70 transition-colors focus:border-[#007D89] focus:outline-none'
           />
         </div>
       </div>
@@ -816,7 +862,7 @@ export function ConsultationForm() {
       <div>
         <label
           htmlFor='email'
-          className='mb-2 block font-[family-name:var(--font-ibm-plex-mono)] text-[11px] tracking-[0.16em] uppercase text-[#171412]'
+          className='mb-2 block font-[family-name:var(--font-ibm-plex-mono)] text-[11px] tracking-[0.16em] uppercase text-[#142D30]'
         >
           Email Address
         </label>
@@ -828,14 +874,14 @@ export function ConsultationForm() {
           value={formState.email}
           onChange={(e) => setFormState({ ...formState, email: e.target.value })}
           placeholder='you@example.com'
-          className='w-full rounded-xl border border-[#E3DED5] bg-[#F6F4F0] px-4 py-3 text-[15px] text-[#171412] placeholder:text-[#77716E]/70 transition-colors focus:border-[#FF4829] focus:outline-none'
+          className='w-full rounded-xl border border-[#D6E7E8] bg-[#FFFFFF] px-4 py-3 text-[15px] text-[#142D30] placeholder:text-[#647477]/70 transition-colors focus:border-[#007D89] focus:outline-none'
         />
       </div>
 
       <div>
         <label
           htmlFor='message'
-          className='mb-2 block font-[family-name:var(--font-ibm-plex-mono)] text-[11px] tracking-[0.16em] uppercase text-[#171412]'
+          className='mb-2 block font-[family-name:var(--font-ibm-plex-mono)] text-[11px] tracking-[0.16em] uppercase text-[#142D30]'
         >
           Message
         </label>
@@ -847,14 +893,14 @@ export function ConsultationForm() {
           value={formState.message}
           onChange={(e) => setFormState({ ...formState, message: e.target.value })}
           placeholder='How can I assist you?'
-          className='w-full resize-none rounded-xl border border-[#E3DED5] bg-[#F6F4F0] px-4 py-3 text-[16px] text-[#171412] placeholder:text-[#77716E]/70 transition-colors focus:border-[#FF4829] focus:outline-none'
+          className='w-full resize-none rounded-xl border border-[#D6E7E8] bg-[#FFFFFF] px-4 py-3 text-[16px] text-[#142D30] placeholder:text-[#647477]/70 transition-colors focus:border-[#007D89] focus:outline-none'
         />
       </div>
 
       <div className='pt-1'>
         <button
           type='submit'
-          className='group inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-full bg-[#FF4829] px-7 py-3.5 font-[family-name:var(--font-inter)] text-[13px] font-semibold tracking-[0.08em] uppercase text-[#FBF9F5] transition-colors duration-300 hover:bg-[#171412] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4829] sm:w-auto'
+          className='group inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-full bg-[#007D89] px-7 py-3.5 font-[family-name:var(--font-inter)] text-[13px] font-semibold tracking-[0.08em] uppercase text-[#FFFFFF] transition-colors duration-300 hover:bg-[#142D30] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007D89] sm:w-auto'
         >
           <span>REQUEST CONSULTATION</span>
           <ArrowRight className='h-4 w-4 transition-transform duration-300 group-hover:translate-x-1' />
@@ -862,12 +908,12 @@ export function ConsultationForm() {
       </div>
 
       {error && (
-        <p role='alert' className='text-sm text-[#FF4829]'>
+        <p role='alert' className='text-sm text-[#007D89]'>
           {error}
         </p>
       )}
       {notice && (
-        <p role='status' className='text-sm text-[#77716E]'>
+        <p role='status' className='text-sm text-[#647477]'>
           {notice}
         </p>
       )}
@@ -880,14 +926,14 @@ export function ContactSection() {
     <section
       id='contact'
       aria-labelledby='contact-heading'
-      className='border-t border-[#E3DED5] bg-[#F1EEE7] py-12 font-[family-name:var(--font-figtree)] lg:py-16'
+      className='border-t border-[#D6E7E8] bg-[#F1EEE7] py-12 font-[family-name:var(--font-figtree)] lg:py-16'
     >
       <div className={WRAP}>
         <SectionLabel number='06' label='CONTACT' />
         <div className='grid gap-10 lg:grid-cols-12 lg:gap-12'>
           <div className='lg:col-span-5'>
             <SectionHeading id='contact-heading'>Let&apos;s Talk About Your Future.</SectionHeading>
-            <p className='mt-5 max-w-md text-[16px] leading-[1.65] text-[#77716E] lg:text-[17px]'>
+            <p className='mt-5 max-w-md text-[16px] leading-[1.65] text-[#647477] lg:text-[17px]'>
               Reach out to discuss life insurance and financial protection considerations for you and your family.
             </p>
           </div>
@@ -905,31 +951,193 @@ export function ContactSection() {
 
 export function PortfolioFooter() {
   return (
-    <footer className='border-t border-[#E3DED5] bg-[#F6F4F0] py-8 font-[family-name:var(--font-figtree)]'>
-      <div className={`${WRAP} flex flex-col justify-between gap-4 sm:flex-row sm:items-end`}>
+    <footer className='border-t border-[#005B64] bg-[#003F46] py-10 font-[family-name:var(--font-figtree)] text-[#FFFFFF]'>
+      <div className={`${WRAP} flex flex-col justify-between gap-6 sm:flex-row sm:items-end`}>
         <div className='flex items-start justify-between gap-4 sm:block'>
           <div>
-            <p className='font-[family-name:var(--font-inter)] text-[14px] font-black tracking-[0.04em] uppercase text-[#171412]'>
+            <p className='font-[family-name:var(--font-inter)] text-[14px] font-black tracking-[0.04em] uppercase text-[#FFFFFF]'>
               MUHAMMAD KHALID
             </p>
-            <p className='mt-1 font-[family-name:var(--font-ibm-plex-mono)] text-[11px] tracking-[0.14em] uppercase text-[#77716E]'>
+            <p className='mt-1 font-[family-name:var(--font-ibm-plex-mono)] text-[11px] tracking-[0.14em] uppercase text-[#D6E7E8]'>
               20+ YEARS OF PROFESSIONAL SERVICE · EFU LIFE ASSURANCE LTD.
             </p>
+            <div className='mt-3 flex flex-wrap items-center gap-4 text-[12px] text-[#D6E7E8]'>
+              <a href='#about' className='transition-colors hover:text-[#FFFFFF]'>
+                About Me
+              </a>
+              <a href='#experience' className='transition-colors hover:text-[#FFFFFF]'>
+                Experience
+              </a>
+              <a href='#about-efu-life' className='transition-colors hover:text-[#FFFFFF]'>
+                About EFU Life
+              </a>
+              <a href='#achievements' className='transition-colors hover:text-[#FFFFFF]'>
+                Achievements
+              </a>
+              <a
+                href='https://www.efulife.com/'
+                target='_blank'
+                rel='noopener noreferrer'
+                className='inline-flex items-center gap-1 font-medium text-[#FFFFFF] underline decoration-[#007D89] underline-offset-4 transition-colors hover:text-[#D6E7E8]'
+              >
+                <span>Official EFU Life Website</span>
+                <ExternalLink className='h-3 w-3' />
+              </a>
+            </div>
           </div>
           <a
             href='#top'
             aria-label='Back to top'
-            className='flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FF4829] text-[#FBF9F5] transition-colors hover:bg-[#171412] sm:hidden'
+            className='flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#007D89] text-[#FFFFFF] transition-colors hover:bg-[#005B64] sm:hidden'
           >
             <ArrowUpRight className='h-4 w-4 -rotate-45' />
           </a>
         </div>
-        <p className='max-w-md text-[13px] leading-relaxed text-[#77716E] sm:text-right'>
-          Personal professional portfolio of Muhammad Khalid. This is an independent personal portfolio and is not the
-          official EFU Life Assurance Ltd. corporate website.
-        </p>
+        <div className='flex flex-col items-start gap-3 sm:items-end'>
+          <a
+            href='#top'
+            aria-label='Back to top'
+            className='hidden h-10 w-10 items-center justify-center rounded-full bg-[#007D89] text-[#FFFFFF] transition-colors hover:bg-[#005B64] sm:inline-flex'
+          >
+            <ArrowUpRight className='h-4 w-4 -rotate-45' />
+          </a>
+          <p className='max-w-md text-[12px] leading-relaxed text-[#D6E7E8] sm:text-right'>
+            This is the personal professional portfolio of Muhammad Khalid and is not the official corporate website of
+            EFU Life Assurance Ltd. Company information is provided for general informational purposes.
+          </p>
+        </div>
       </div>
     </footer>
+  )
+}
+
+/* ------------------------------ About EFU Life ------------------------------ */
+
+const EFU_STATS = [
+  {
+    icon: Calendar,
+    value: '1992',
+    label: 'Established in Pakistan',
+  },
+  {
+    icon: Users,
+    value: '14 MILLION+',
+    label: 'Lives Insured',
+  },
+  {
+    icon: Award,
+    value: 'AA++',
+    label: 'Insurer Financial Strength Rating — VIS, Stable Outlook',
+  },
+  {
+    icon: TrendingUp,
+    value: 'PKR 263 BILLION',
+    label: 'Funds Under Management — 2025',
+  },
+] as const
+
+export function AboutEfuLifeSection() {
+  const reduceMotion = useReducedMotion()
+
+  return (
+    <section
+      id='about-efu-life'
+      className='border-t border-[#D6E7E8] bg-[#F0F8F8] py-16 font-[family-name:var(--font-figtree)] sm:py-24'
+    >
+      <div className={WRAP}>
+        <div className='grid items-center gap-10 lg:grid-cols-12 lg:gap-14'>
+          <div className='lg:col-span-7'>
+            <SectionLabel number='03' label='ABOUT EFU LIFE' />
+            <h2 className='font-[family-name:var(--font-playfair)] text-[34px] leading-[1.08] font-bold tracking-tight text-[#003F46] sm:text-[44px]'>
+              A Legacy of Protection.
+              <span className='mt-1 block text-[#007D89]'>Building Financial Security Since 1992.</span>
+            </h2>
+            <div className='mt-5 h-[2px] w-14 bg-[#007D89]' />
+            <p className='mt-6 text-[16px] leading-[1.7] text-[#142D30]'>
+              EFU Life Assurance Ltd. began operations in 1992 as Pakistan&apos;s first private-sector life insurance
+              company. Today, its business includes life insurance, health insurance and family takaful, with financial
+              planning solutions designed around different stages of life.
+            </p>
+            <p className='mt-4 text-[15px] leading-[1.7] text-[#647477]'>
+              The company&apos;s offerings address financial protection, savings and long-term planning needs for
+              individuals, families and businesses.
+            </p>
+            <div className='mt-7'>
+              <a
+                href='https://www.efulife.com/'
+                target='_blank'
+                rel='noopener noreferrer'
+                className='inline-flex min-h-11 items-center gap-2.5 rounded-full bg-[#007D89] px-6 py-3 text-xs font-semibold tracking-[0.08em] uppercase text-[#FFFFFF] transition-colors hover:bg-[#005B64]'
+              >
+                <span>Visit Official Website</span>
+                <ExternalLink className='h-4 w-4' />
+              </a>
+            </div>
+          </div>
+
+          <div className='lg:col-span-5'>
+            <div className='overflow-hidden rounded-2xl border border-[#D6E7E8] bg-[#FFFFFF] p-2 shadow-sm'>
+              <div className='relative aspect-[4/3] overflow-hidden rounded-xl bg-[#F7FAFA]'>
+                <img
+                  src='/images/portfolio/corporate-office.png'
+                  alt='Illustrative corporate office architecture representing financial services'
+                  loading='lazy'
+                  className='h-full w-full object-cover'
+                />
+              </div>
+              <p className='px-2 pt-2.5 pb-1 font-[family-name:var(--font-ibm-plex-mono)] text-[10px] tracking-[0.12em] uppercase text-[#647477]'>
+                Illustrative corporate architecture imagery
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className='mt-14'>
+          <div className='mb-5 flex flex-wrap items-center justify-between gap-2'>
+            <p className='font-[family-name:var(--font-ibm-plex-mono)] text-[11px] tracking-[0.16em] uppercase text-[#005B64]'>
+              EFU Life Assurance Ltd. — Company Statistics
+            </p>
+            <a
+              href='https://www.efulife.com/about-us'
+              target='_blank'
+              rel='noopener noreferrer'
+              className='inline-flex items-center gap-1.5 font-[family-name:var(--font-ibm-plex-mono)] text-[11px] tracking-[0.12em] uppercase text-[#007D89] underline underline-offset-4 transition-colors hover:text-[#003F46]'
+            >
+              <span>Source: efulife.com/about-us</span>
+              <ExternalLink className='h-3 w-3' />
+            </a>
+          </div>
+
+          <div className='grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4'>
+            {EFU_STATS.map((stat, idx) => {
+              const Icon = stat.icon
+              return (
+                <m.div
+                  key={stat.label}
+                  initial={reduceMotion ? undefined : { opacity: 0, y: 16 }}
+                  whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.5, delay: idx * 0.06, ease: EASE }}
+                  className='flex flex-col justify-between rounded-2xl border border-[#D6E7E8] bg-[#FFFFFF] p-4 sm:p-6'
+                >
+                  <div className='mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#F0F8F8] text-[#007D89]'>
+                    <Icon className='h-5 w-5' />
+                  </div>
+                  <div>
+                    <p className='font-[family-name:var(--font-inter)] text-[22px] leading-tight font-black tracking-tight text-[#007D89] sm:text-[26px]'>
+                      {stat.value}
+                    </p>
+                    <p className='mt-1.5 text-[13px] leading-snug font-medium text-[#003F46] sm:text-[14px]'>
+                      {stat.label}
+                    </p>
+                  </div>
+                </m.div>
+              )
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -940,6 +1148,7 @@ export function BelowHeroPortfolio() {
     <LazyMotion features={domAnimation}>
       <AboutSection />
       <ExperienceSection />
+      <AboutEfuLifeSection />
       <SolutionsSection />
       <AchievementsSection />
       <GallerySection />

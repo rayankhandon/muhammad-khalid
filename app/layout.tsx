@@ -42,7 +42,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       lang='en'
       className={`${inter.variable} ${figtree.variable} ${ibmPlexMono.variable} ${playfairDisplay.variable} scroll-smooth antialiased`}
     >
-      <body className='min-h-full bg-[#F6F4F0] text-[#171412] font-sans selection:bg-[#FF4829] selection:text-[#F6F4F0]'>
+      <body className='min-h-full bg-[#FFFFFF] text-[#142D30] font-sans selection:bg-[#007D89] selection:text-[#FFFFFF]'>
         {children}
       </body>
     </html>

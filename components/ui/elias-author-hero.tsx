@@ -766,11 +766,11 @@ const HeroNavbar = () => {
         >
           <span aria-hidden className='ea-nav-status-dot' />
           <div className='flex flex-col leading-tight lg:flex-row lg:items-center lg:gap-2'>
-            <span className='font-bold text-[#171412] lg:font-semibold lg:text-[#77716E]'>{NAV_STATUS.label}</span>
+            <span className='font-bold text-[#142D30] lg:font-semibold lg:text-[#647477]'>{NAV_STATUS.label}</span>
             <span aria-hidden className='text-ea-accent hidden lg:inline'>
               ·
             </span>
-            <span className='text-[10px] font-medium tracking-[0.14em] text-[#77716E] lg:text-[11px] lg:font-semibold lg:text-ea-ink'>
+            <span className='text-[10px] font-medium tracking-[0.14em] text-[#647477] lg:text-[11px] lg:font-semibold lg:text-ea-ink'>
               {NAV_STATUS.detail}
             </span>
           </div>
@@ -831,7 +831,7 @@ const HeroNavbar = () => {
                     )}
                   >
                     <span>{link.label}</span>
-                    {link.active && <span className='h-1.5 w-1.5 rounded-full bg-[#FF4829]' />}
+                    {link.active && <span className='h-1.5 w-1.5 rounded-full bg-[#007D89]' />}
                   </a>
                 </li>
               ))}
@@ -840,7 +840,7 @@ const HeroNavbar = () => {
                   <a
                     href={NAV_CTA.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className='flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#FF4829] px-5 py-2.5 text-xs font-semibold tracking-[0.08em] uppercase text-[#FBF9F5]'
+                    className='flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#007D89] px-5 py-2.5 text-xs font-semibold tracking-[0.08em] uppercase text-[#FFFFFF] transition-colors hover:bg-[#005B64]'
                   >
                     <span>{NAV_CTA.label}</span>
                     <ArrowUpRightIcon className='h-4 w-4' />
@@ -924,7 +924,7 @@ const AuthorIntro = () => {
       >
         <a
           href='#contact'
-          className='inline-flex min-h-11 items-center gap-2.5 rounded-full bg-[#FF4829] px-6 py-3 text-xs font-semibold tracking-[0.08em] uppercase text-[#FBF9F5] transition-colors hover:bg-[#171412]'
+          className='inline-flex min-h-11 items-center gap-2.5 rounded-full bg-[#007D89] px-6 py-3 text-xs font-semibold tracking-[0.08em] uppercase text-[#FFFFFF] transition-colors hover:bg-[#005B64]'
         >
           <span>REQUEST CONSULTATION</span>
           <ArrowRightIcon className='h-4 w-4' />
@@ -1659,11 +1659,11 @@ const FILL = { width: '100%' } as const
 const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the component */
 [data-slot='elias'],
 .ea-hero {
-  --color-ea-page: #f6f4f0;
-  --color-ea-accent: #ff4829;
-  --color-ea-ink: #171412;
-  --color-ea-muted: #77716e;
-  --color-ea-paper: #efe9df;
+  --color-ea-page: #ffffff;
+  --color-ea-accent: #007d89;
+  --color-ea-ink: #003f46;
+  --color-ea-muted: #647477;
+  --color-ea-paper: #f0f8f8;
 
   --font-ea-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-ea-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
@@ -3024,7 +3024,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   display: block;
   inset: 0;
   border-radius: 2px 5px 5px 2px;
-  background: color-mix(in srgb, var(--ea-cover, #171412) 78%, black);
+  background: color-mix(in srgb, var(--ea-cover, #003f46) 78%, black);
   transform: translateZ(calc(var(--ea-book-depth) / -2));
 }
 
@@ -3264,7 +3264,7 @@ const MobileHero = () => {
             ))}
           </p>
 
-          <p className='mt-3 font-[family-name:var(--font-playfair)] text-[30px] leading-[1.12] font-bold text-[#171412]'>
+          <p className='mt-3 font-[family-name:var(--font-playfair)] text-[30px] leading-[1.12] font-bold text-[#003F46]'>
             {INTRO.headline.map((line) => (
               <span key={line} className='block'>
                 {line}
@@ -3280,7 +3280,7 @@ const MobileHero = () => {
 
           <a
             href='#contact'
-            className='mt-5 inline-flex min-h-11 items-center gap-2.5 rounded-full bg-[#FF4829] px-6 py-3 text-xs font-semibold tracking-[0.08em] uppercase text-[#FBF9F5] transition-colors hover:bg-[#171412]'
+            className='mt-5 inline-flex min-h-11 items-center gap-2.5 rounded-full bg-[#007D89] px-6 py-3 text-xs font-semibold tracking-[0.08em] uppercase text-[#FFFFFF] transition-colors hover:bg-[#005B64]'
           >
             <span>REQUEST CONSULTATION</span>
             <ArrowRightIcon className='h-4 w-4' />
@@ -3411,7 +3411,7 @@ const MobileShowcaseBlock = ({
         <section
           ref={ref}
           aria-label='Interactive Insurance Guides and Personal Letter'
-          className='border-t border-[#E3DED5] bg-[#F6F4F0] px-4 py-10 md:hidden'
+          className='border-t border-[#D6E7E8] bg-[#FFFFFF] px-4 py-10 md:hidden'
         >
           <OnScreenContext.Provider value={onScreen}>
             <div className='mx-auto max-w-md space-y-8'>
