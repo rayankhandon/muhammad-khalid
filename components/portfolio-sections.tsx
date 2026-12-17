@@ -32,7 +32,7 @@ import {
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { ACHIEVEMENTS_DATA } from '@/data/achievements'
-import { CLAIMS_DATA } from '@/data/claims'
+import { CLAIMS_DATA, type ClaimStat } from '@/data/claims'
 import { CONTACT_DATA } from '@/data/contact'
 import { GALLERY_DATA } from '@/data/gallery'
 import { SOLUTIONS_DATA, type SolutionIconKey } from '@/data/solutions'
@@ -64,8 +64,8 @@ function AnimatedStatValue({ value }: { value: string }) {
       setDisplay(value)
       return
     }
-    if (value === '1992') {
-      const controls = animate(1960, 1992, {
+    if (value === '1932') {
+      const controls = animate(1900, 1932, {
         duration: 0.9,
         ease: EASE,
         onUpdate: (v) => setDisplay(String(Math.round(v))),
@@ -1265,8 +1265,8 @@ export function PortfolioFooter() {
 const EFU_STATS = [
   {
     icon: Calendar,
-    value: '1992',
-    label: 'Established in Pakistan',
+    value: '1932',
+    label: 'EFU heritage begins',
   },
   {
     icon: Users,
@@ -1322,7 +1322,7 @@ export function AboutEfuLifeSection() {
             <SectionLabel number='03' label='ABOUT EFU LIFE' />
             <h2 className='font-[family-name:var(--font-playfair)] text-[34px] leading-[1.08] font-bold tracking-tight text-[#003F46] sm:text-[44px]'>
               A Legacy of Protection.
-              <span className='mt-1 block text-[#007D89]'>Building Financial Security Since 1992.</span>
+              <span className='mt-1 block text-[#007D89]'>Built on a Heritage Since 1932.</span>
             </h2>
             <m.div
               initial={reduceMotion ? undefined : { scaleX: 0 }}
@@ -1332,9 +1332,10 @@ export function AboutEfuLifeSection() {
               className='mt-5 h-[2px] w-14 origin-left bg-[#007D89]'
             />
             <p className='mt-6 text-[16px] leading-[1.7] text-[#142D30]'>
-              EFU Life Assurance Ltd. began operations in 1992 as Pakistan&apos;s first private-sector life insurance
-              company. Today, its business includes life insurance, health insurance and family takaful, with financial
-              planning solutions designed around different stages of life.
+              EFU Life Assurance Ltd. is part of the EFU group, whose heritage dates back to 1932, and was
+              Pakistan&apos;s first private-sector life insurance company. Today, its business includes life insurance,
+              health insurance and family takaful, with financial planning solutions designed around different stages of
+              life.
             </p>
             <p className='mt-4 text-[15px] leading-[1.7] text-[#647477]'>
               The company&apos;s offerings address financial protection, savings and long-term planning needs for
@@ -1623,6 +1624,34 @@ const CLAIMS_TABS = [
   { id: 'health' as const, label: 'Health Claims', shortLabel: 'Health', icon: HeartPulse },
 ]
 
+function AnimatedClaimNumber({ stat }: { stat: ClaimStat }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  const inView = useInView(ref, { once: true, amount: 0.3 })
+  const reduce = useReducedMotion()
+  const [val, setVal] = useState(stat.number)
+
+  useEffect(() => {
+    if (!inView || reduce) {
+      setVal(stat.number)
+      return
+    }
+    const controls = animate(0, stat.number, {
+      duration: 0.85,
+      ease: EASE,
+      onUpdate: (v) => setVal(v),
+    })
+    return () => controls.stop()
+  }, [inView, reduce, stat.number])
+
+  return (
+    <span ref={ref}>
+      {stat.prefix}
+      {val.toFixed(stat.decimals)}
+      {stat.suffix}
+    </span>
+  )
+}
+
 export function ClaimsSection() {
   const [activeTab, setActiveTab] = useState<'company' | 'death' | 'health'>('company')
   const reduce = useReducedMotion()
@@ -1637,6 +1666,16 @@ export function ClaimsSection() {
     }
   }
 
+  const activeStats: ClaimStat[] =
+    activeTab === 'company'
+      ? CLAIMS_DATA.company
+      : activeTab === 'death'
+        ? CLAIMS_DATA.death
+        : CLAIMS_DATA.health
+
+  const showLifetimeCard = activeTab === 'company' && CLAIMS_DATA.totalPaidLifetime.trim().length > 0
+  const showTotalCard = activeTab === 'company' && CLAIMS_DATA.totalPaid2025.trim().length > 0
+
   return (
     <section
       id='claims'
@@ -1648,7 +1687,7 @@ export function ClaimsSection() {
         <div className='mb-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-end'>
           <SectionHeading id='claims-heading'>Claims Made Clear.</SectionHeading>
           <p className='max-w-md text-[15px] leading-[1.6] text-[#647477]'>
-            The claims process in simple terms, so you know what to do when it matters most.
+            Claims paid to families and members, in numbers.
           </p>
         </div>
 
@@ -1699,195 +1738,59 @@ export function ClaimsSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={reduce ? undefined : { opacity: 0, y: -6 }}
             transition={{ duration: 0.25, ease: EASE }}
-            className='mt-6 rounded-2xl border border-[#D6E7E8] bg-[#F7FAFA] p-5 sm:p-8'
+            className='mt-6 rounded-2xl border border-[#D6E7E8] bg-[#F0F8F8] p-5 sm:p-8'
           >
-            {activeTab === 'company' && (
-              <div className='space-y-8'>
-                <div>
-                  <h3 className='font-[family-name:var(--font-playfair)] text-[20px] font-bold text-[#003F46]'>
-                    Who can claim
-                  </h3>
-                  <div className='mt-3 grid gap-3 sm:grid-cols-3'>
-                    {CLAIMS_DATA.company.whoCanClaim.map((item) => (
-                      <div
-                        key={item.title}
-                        className='flex items-start gap-3 rounded-xl border border-[#D6E7E8] bg-[#FFFFFF] p-4'
-                      >
-                        <ShieldCheck className='mt-0.5 h-5 w-5 shrink-0 text-[#007D89]' />
-                        <div>
-                          <p className='text-sm font-semibold text-[#003F46]'>{item.title}</p>
-                          <p className='mt-0.5 text-[13px] text-[#647477]'>{item.detail}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <h3 className='font-[family-name:var(--font-playfair)] text-[20px] font-bold text-[#003F46]'>
-                    How to report a claim
-                  </h3>
-                  <div className='mt-3 grid gap-3 sm:grid-cols-2'>
-                    {CLAIMS_DATA.company.reportChannels.map((ch) => {
-                      const Icon = ch.href?.startsWith('mailto:')
-                        ? Mail
-                        : ch.href?.startsWith('tel:')
-                          ? Phone
-                          : MapPin
-                      const content = (
-                        <div className='flex items-start gap-3 rounded-xl border border-[#D6E7E8] bg-[#FFFFFF] p-4 transition-colors hover:border-[#007D89]'>
-                          <div className='flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E5F4F4] text-[#007D89]'>
-                            <Icon className='h-4 w-4' />
-                          </div>
-                          <div className='min-w-0'>
-                            <p className='text-sm font-semibold text-[#003F46]'>{ch.title}</p>
-                            <p className='mt-0.5 text-[13px] break-words text-[#647477]'>{ch.detail}</p>
-                          </div>
-                        </div>
-                      )
-                      return ch.href ? (
-                        <a key={ch.title} href={ch.href} className='block min-h-11'>
-                          {content}
-                        </a>
-                      ) : (
-                        <div key={ch.title}>{content}</div>
-                      )
-                    })}
-                  </div>
-                </div>
-
-                <div>
-                  <h3 className='font-[family-name:var(--font-playfair)] text-[20px] font-bold text-[#003F46]'>
-                    How it works
-                  </h3>
-                  <div className='relative mt-4 space-y-4 pl-8'>
-                    <div aria-hidden className='absolute top-2 bottom-2 left-[13px] w-px bg-[#D6E7E8]' />
-                    {CLAIMS_DATA.company.steps.map((s) => (
-                      <div key={s.step} className='relative'>
-                        <span className='absolute top-0.5 -left-8 flex h-7 w-7 items-center justify-center rounded-full bg-[#007D89] text-xs font-bold text-[#FFFFFF]'>
-                          {s.step}
-                        </span>
-                        <p className='text-sm font-semibold text-[#003F46]'>{s.title}</p>
-                        <p className='mt-0.5 text-[13px] text-[#647477]'>{s.detail}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <p className='text-[13px] text-[#647477]'>{CLAIMS_DATA.company.note}</p>
-
-                <a
-                  href={CLAIMS_DATA.company.ctaHref}
-                  target='_blank'
-                  rel='noopener noreferrer'
-                  className='inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#007D89] px-6 py-3 text-xs font-semibold tracking-[0.08em] uppercase text-[#FFFFFF] transition-colors hover:bg-[#005B64] sm:w-auto'
-                >
-                  <span>{CLAIMS_DATA.company.ctaLabel}</span>
-                  <ExternalLink className='h-4 w-4' />
-                </a>
+            {showLifetimeCard && (
+              <div className='mb-4 rounded-2xl border border-[#007D89]/40 bg-[#FFFFFF] p-6 sm:p-8'>
+                <p className='font-[family-name:var(--font-playfair)] text-[36px] leading-tight font-bold text-[#003F46] sm:text-[46px]'>
+                  {CLAIMS_DATA.totalPaidLifetime}
+                </p>
+                <p className='mt-2 text-[15px] text-[#647477]'>Total claims paid to date</p>
               </div>
             )}
 
-            {activeTab === 'death' && (
-              <div className='space-y-6'>
-                <div>
-                  <h3 className='font-[family-name:var(--font-playfair)] text-[20px] font-bold text-[#003F46]'>
-                    Documents you will need
-                  </h3>
-                  <ul className='mt-3 space-y-2.5'>
-                    {CLAIMS_DATA.death.documents.map((doc) => (
-                      <li
-                        key={doc}
-                        className='flex items-center gap-3 rounded-xl border border-[#D6E7E8] bg-[#FFFFFF] px-4 py-3 text-[14px] text-[#142D30]'
-                      >
-                        <CheckCircle2 className='h-4 w-4 shrink-0 text-[#007D89]' />
-                        <span>{doc}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className='flex items-start gap-3 rounded-xl border border-[#D6E7E8] bg-[#E5F4F4] p-4 text-[14px] text-[#003F46]'>
-                  <Info className='mt-0.5 h-5 w-5 shrink-0 text-[#007D89]' />
-                  <p>{CLAIMS_DATA.death.callout}</p>
-                </div>
-
-                <a
-                  href={CLAIMS_DATA.death.ctaHref}
-                  target='_blank'
-                  rel='noopener noreferrer'
-                  className='inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#007D89] px-6 py-3 text-xs font-semibold tracking-[0.08em] uppercase text-[#FFFFFF] transition-colors hover:bg-[#005B64] sm:w-auto'
-                >
-                  <span>{CLAIMS_DATA.death.ctaLabel}</span>
-                  <ExternalLink className='h-4 w-4' />
-                </a>
+            {showTotalCard && (
+              <div className='mb-4 rounded-2xl border border-[#007D89]/40 bg-[#FFFFFF] p-6 sm:p-8'>
+                <p className='font-[family-name:var(--font-playfair)] text-[36px] leading-tight font-bold text-[#003F46] sm:text-[48px]'>
+                  <AnimatedClaimNumber
+                    stat={{
+                      prefix: 'PKR ',
+                      number: 11.96,
+                      decimals: 2,
+                      suffix: ' Billion',
+                      label: 'Claims paid in 2025',
+                    }}
+                  />
+                </p>
+                <p className='mt-2 text-[15px] text-[#647477]'>Claims paid in 2025</p>
               </div>
             )}
 
-            {activeTab === 'health' && (
-              <div className='space-y-6'>
-                <p className='text-[15px] text-[#142D30]'>{CLAIMS_DATA.health.intro}</p>
-
-                <div>
-                  <h3 className='font-[family-name:var(--font-playfair)] text-[20px] font-bold text-[#003F46]'>
-                    Documents you will need
-                  </h3>
-                  <ul className='mt-3 space-y-2.5'>
-                    {CLAIMS_DATA.health.documents.map((doc) => (
-                      <li
-                        key={doc}
-                        className='flex items-center gap-3 rounded-xl border border-[#D6E7E8] bg-[#FFFFFF] px-4 py-3 text-[14px] text-[#142D30]'
-                      >
-                        <CheckCircle2 className='h-4 w-4 shrink-0 text-[#007D89]' />
-                        <span>{doc}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className='mt-2.5 text-[13px] text-[#647477]'>{CLAIMS_DATA.health.listNote}</p>
-                </div>
-
-                <div className='flex items-start gap-3 rounded-xl border border-[#D6E7E8] bg-[#E5F4F4] p-4 text-[14px] text-[#003F46]'>
-                  <Clock className='mt-0.5 h-5 w-5 shrink-0 text-[#007D89]' />
-                  <p>{CLAIMS_DATA.health.highlight}</p>
-                </div>
-
-                <a
-                  href={CLAIMS_DATA.health.helplineHref}
-                  className='flex min-h-11 items-center gap-3 rounded-xl border border-[#D6E7E8] bg-[#FFFFFF] p-4 transition-colors hover:border-[#007D89]'
+            <div className={`grid gap-4 ${activeStats.length >= 2 ? 'md:grid-cols-2' : 'grid-cols-1'}`}>
+              {activeStats.map((stat, idx) => (
+                <div
+                  key={stat.label}
+                  className={`rounded-2xl border p-6 sm:p-7 ${
+                    idx === 0
+                      ? 'border-[#007D89]/40 bg-[#FFFFFF]'
+                      : 'border-[#D6E7E8] bg-[#FFFFFF]'
+                  }`}
                 >
-                  <div className='flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E5F4F4] text-[#007D89]'>
-                    <Phone className='h-4 w-4' />
-                  </div>
-                  <span className='text-sm font-semibold text-[#003F46]'>{CLAIMS_DATA.health.helplineLabel}</span>
-                </a>
+                  <p
+                    className={`font-[family-name:var(--font-playfair)] leading-tight font-bold text-[#003F46] ${
+                      idx === 0 ? 'text-[32px] sm:text-[42px]' : 'text-[28px] sm:text-[36px]'
+                    }`}
+                  >
+                    <AnimatedClaimNumber stat={stat} />
+                  </p>
+                  <p className='mt-2 text-[14px] leading-relaxed text-[#647477] sm:text-[15px]'>{stat.label}</p>
+                </div>
+              ))}
+            </div>
 
-                <a
-                  href={CLAIMS_DATA.health.ctaHref}
-                  target='_blank'
-                  rel='noopener noreferrer'
-                  className='inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#007D89] px-6 py-3 text-xs font-semibold tracking-[0.08em] uppercase text-[#FFFFFF] transition-colors hover:bg-[#005B64] sm:w-auto'
-                >
-                  <span>{CLAIMS_DATA.health.ctaLabel}</span>
-                  <ExternalLink className='h-4 w-4' />
-                </a>
-              </div>
-            )}
+            <p className='mt-4 text-[12px] text-[#647477]'>{CLAIMS_DATA.sourceLine}</p>
           </m.div>
         </AnimatePresence>
-
-        {/* Help Bar */}
-        <div className='mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#D6E7E8] bg-[#F0F8F8] p-5 sm:flex-row sm:items-center'>
-          <p className='font-[family-name:var(--font-playfair)] text-[20px] font-bold text-[#003F46]'>
-            Need help with a claim?
-          </p>
-          <a
-            href={CONTACT_DATA.telHref}
-            className='inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#007D89] px-6 py-3 text-xs font-semibold tracking-[0.08em] uppercase text-[#FFFFFF] transition-colors hover:bg-[#005B64] sm:w-auto'
-          >
-            <Phone className='h-4 w-4' />
-            <span>Call Now</span>
-          </a>
-        </div>
 
         <p className='mt-4 text-[12px] leading-relaxed text-[#647477]'>{CLAIMS_DATA.disclaimer}</p>
       </div>
