@@ -6,10 +6,12 @@ export const HERO_DATA: EliasProps = {
     left: [
       { label: 'HOME', href: '#top', active: true },
       { label: 'ABOUT ME', href: '#about' },
+      { label: 'SOLUTIONS', href: '#solutions' },
+      { label: 'CLAIMS', href: '#claims' },
     ],
     right: [
       { label: 'EXPERIENCE', href: '#experience' },
-      { label: 'ACHIEVEMENTS', href: '#achievements' },
+      { label: 'ABOUT EFU LIFE', href: '#about-efu-life' },
     ],
   },
   navCta: { label: 'CONTACT', href: '#contact' },

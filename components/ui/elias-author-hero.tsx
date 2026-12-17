@@ -1,5 +1,7 @@
 'use client'
 
+import Image from 'next/image'
+
 /**
  * Elias: an editorial author hero. A giant outlined name, a cut-out portrait, a hardcover book carousel, a letter
  * to tomorrow that writes itself, an ink splash intro and an ink-spotlight cursor.
@@ -764,16 +766,16 @@ const HeroNavbar = () => {
           animate={started ? { opacity: 1 } : undefined}
           transition={reveal(reduceMotion, MOTION.delays.nav + 0.5, 0.8)}
         >
-          <span aria-hidden className='ea-nav-status-dot' />
-          <div className='flex flex-col leading-tight lg:flex-row lg:items-center lg:gap-2'>
-            <span className='font-bold text-[#142D30] lg:font-semibold lg:text-[#647477]'>{NAV_STATUS.label}</span>
-            <span aria-hidden className='text-ea-accent hidden lg:inline'>
-              ·
-            </span>
-            <span className='text-[10px] font-medium tracking-[0.14em] text-[#647477] lg:text-[11px] lg:font-semibold lg:text-ea-ink'>
-              {NAV_STATUS.detail}
-            </span>
-          </div>
+          <a href='#top' aria-label='EFU Life Assurance Ltd. — Back to top' className='inline-flex items-center'>
+            <Image
+              src='/images/efu-life-logo.png'
+              alt='EFU Life Assurance Ltd. logo'
+              width={1142}
+              height={1378}
+              priority
+              className='h-10 w-auto object-contain lg:h-11'
+            />
+          </a>
         </m.div>
 
         <ul className='ea-nav-left'>
@@ -1795,8 +1797,11 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    height: 64px;
+    height: 68px;
     padding-block: 0;
+    padding-inline: 14px;
+    background: #ffffff;
+    border-bottom: 1px solid #d6e7e8;
   }
 
   .ea-nav-status {
@@ -1834,7 +1839,9 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     grid-column: 2;
     grid-row: 1;
     justify-self: center;
-    font-size: 28px;
+    font-size: 27px;
+    font-weight: 900;
+    color: #007d89;
   }
 
   .ea-nav-left,
@@ -2000,9 +2007,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   }
 }
 
-.ea-nav-status {
-  display: none;
-}
+/* Mobile .ea-nav-status is styled in @media (max-width: 1023px) above */
 
 .ea-roll {
   position: relative;
