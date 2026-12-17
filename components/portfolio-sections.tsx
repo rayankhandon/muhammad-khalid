@@ -38,7 +38,7 @@ import { GALLERY_DATA } from '@/data/gallery'
 import { SOLUTIONS_DATA, type SolutionIconKey } from '@/data/solutions'
 
 const EASE = [0.22, 1, 0.36, 1] as const
-const WRAP = 'mx-auto w-[min(100%-32px,1440px)] sm:w-[min(100%-48px,1440px)] lg:w-[min(100%-80px,1440px)]'
+const WRAP = 'mx-auto w-[min(100%-32px,1200px)] md:w-[min(100%-48px,1200px)] lg:w-[min(100%-64px,1200px)]'
 
 function useCanHover() {
   const [canHover, setCanHover] = useState(false)
