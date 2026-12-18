@@ -982,24 +982,25 @@ export function ConsultationForm() {
 
     setSubmitting(true)
     try {
-      const res = await fetch('https://formsubmit.co/ajax/373e458196d2d2b465039cbef5aad8b4', {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
+          access_key: 'ae8d754f-1aa0-4e1b-943d-0196b386576e',
+          subject: 'New Consultation Request — Muhammad Khalid Portfolio',
+          from_name: 'Muhammad Khalid Portfolio',
           name: formState.fullName.trim(),
           phone: formState.phone.trim(),
           email: formState.email.trim(),
           message: formState.message.trim(),
-          _subject: 'New Consultation Request — Muhammad Khalid Portfolio',
-          _template: 'table',
         }),
       })
 
-      const data = (await res.json()) as { success?: boolean | string; message?: string }
-      if (!res.ok || (data.success !== true && data.success !== 'true')) {
+      const data = (await res.json()) as { success?: boolean; message?: string }
+      if (!res.ok || !data.success) {
         throw new Error(data.message || 'Failed to send')
       }
 
