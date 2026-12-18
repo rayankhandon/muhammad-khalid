@@ -982,7 +982,7 @@ export function ConsultationForm() {
 
     setSubmitting(true)
     try {
-      const res = await fetch('https://formsubmit.co/ajax/muhammadkhalidefu@gmail.com', {
+      const res = await fetch('https://formsubmit.co/ajax/373e458196d2d2b465039cbef5aad8b4', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
