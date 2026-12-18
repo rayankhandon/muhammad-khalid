@@ -957,6 +957,7 @@ export function ConsultationForm() {
   })
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
+  const [submitting, setSubmitting] = useState(false)
 
   useEffect(() => {
     const onPrefill = (e: Event) => {
@@ -969,7 +970,7 @@ export function ConsultationForm() {
     return () => window.removeEventListener('portfolio:prefill-message', onPrefill)
   }, [])
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setError('')
     setNotice('')
@@ -979,7 +980,35 @@ export function ConsultationForm() {
       return
     }
 
-    setNotice('Consultation endpoint is not yet connected. Please connect a backend or email handler to enable live submissions.')
+    setSubmitting(true)
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/muhammadkhaklidefu@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: formState.fullName.trim(),
+          phone: formState.phone.trim(),
+          email: formState.email.trim(),
+          message: formState.message.trim(),
+          _subject: 'New Consultation Request — Muhammad Khalid Portfolio',
+          _template: 'table',
+        }),
+      })
+
+      if (!res.ok) {
+        throw new Error('Failed to send')
+      }
+
+      setNotice('Thank you! Your consultation request has been sent.')
+      setFormState({ fullName: '', phone: '', email: '', message: '' })
+    } catch {
+      setError('Unable to send your request right now. Please try again or call directly.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
