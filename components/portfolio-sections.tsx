@@ -998,8 +998,9 @@ export function ConsultationForm() {
         }),
       })
 
-      if (!res.ok) {
-        throw new Error('Failed to send')
+      const data = (await res.json()) as { success?: boolean | string; message?: string }
+      if (!res.ok || (data.success !== true && data.success !== 'true')) {
+        throw new Error(data.message || 'Failed to send')
       }
 
       setNotice('Thank you! Your consultation request has been sent.')
